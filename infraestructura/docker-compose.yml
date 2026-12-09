@@ -1,0 +1,67 @@
+services:
+  app:
+    build:
+      context: ../app
+      dockerfile: Dockerfile
+    container_name: eft-api
+    ports:
+      - "5000:5000"
+    environment:
+      AWS_DEFAULT_REGION: us-east-1
+    networks:
+      - eft-network
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: eft-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ../prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../prometheus/rules/alertas.yml:/etc/prometheus/alertas.yml:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      - app
+      - node-exporter
+    networks:
+      - eft-network
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: eft-grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - eft-network
+    restart: unless-stopped
+
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: eft-node-exporter
+    ports:
+      - "9100:9100"
+    command:
+      - '--path.rootfs=/host'
+      - '--path.procfs=/host/proc'
+      - '--path.sysfs=/host/sys'
+    volumes:
+      - /:/host:ro,rslave
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+    networks:
+      - eft-network
+    restart: unless-stopped
+
+networks:
+  eft-network:
+    driver: bridge
+
+volumes:
+  prometheus-data:
+  grafana-data:

@@ -1,0 +1,53 @@
+groups:
+  - name: alertas_infraestructura_tenpay
+    rules:
+
+      # Alerta por uso elevado de CPU durante 5 minutos
+      - alert: CPUUsoElevado
+        expr: |
+          100 * (1 - avg by(instance) (
+            rate(node_cpu_seconds_total{mode="idle"}[5m])
+          )) > 85
+        for: 5m
+        labels:
+          severity: warning
+          servicio: infraestructura
+        annotations:
+          summary: "Uso elevado de CPU"
+          description: "La CPU supera el 85% durante 5 minutos."
+
+      # Alerta por uso elevado de memoria RAM durante 5 minutos
+      - alert: MemoriaUsoElevado
+        expr: |
+          100 * (1 - (
+            node_memory_MemAvailable_bytes /
+            node_memory_MemTotal_bytes
+          )) > 85
+        for: 5m
+        labels:
+          severity: warning
+          servicio: infraestructura
+        annotations:
+          summary: "Uso elevado de memoria RAM"
+          description: "La memoria RAM supera el 85% durante 5 minutos."
+
+      # Alerta por uso elevado de disco durante 5 minutos
+      - alert: DiscoUsoElevado
+        expr: |
+          100 * (1 -
+            node_filesystem_avail_bytes{
+              mountpoint="/",
+              fstype!="tmpfs"
+            } /
+            node_filesystem_size_bytes{
+              mountpoint="/",
+              fstype!="tmpfs"
+            }
+          ) > 85
+        for: 5m
+        labels:
+          severity: warning
+          servicio: infraestructura
+        annotations:
+          summary: "Uso elevado de disco"
+          description: "El disco raíz supera el 85% durante 5 minutos."

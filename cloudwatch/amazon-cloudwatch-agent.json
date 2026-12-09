@@ -1,0 +1,16 @@
+{
+  "logs": {
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          {
+            "file_path": "/var/lib/docker/containers/7eaf0221a639cbb3d243b19c923f2db0ccc946d3ee91a716026c8fee0b4a718b/7eaf0221a639cbb3d243b19c923f2db0ccc946d3ee91a716026c8fee0b4a718b-json.log",
+            "log_group_name": "/aws/ec2/tenpay/transactions",
+            "log_stream_name": "tenpay-docker-{instance_id}",
+            "timezone": "UTC"
+          }
+        ]
+      }
+    }
+  }
+}
