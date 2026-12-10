@@ -310,27 +310,43 @@ Se aplicaron etiquetas a recursos como la instancia EC2, el grupo de logs de Clo
 
 ## 12. Evidencias del proyecto
 
-Las evidencias permiten verificar la implementación y el comportamiento de la solución.
+Las evidencias permiten verificar la implementación de la solución de observabilidad y el comportamiento de los servicios TenPay durante los escenarios de operación normal, incidente y recuperación.
 
-Se consideran tres escenarios:
+### 12.1 Evidencias de dashboards
 
-1. Estado normal de los servicios.
-2. Incidente SEV-1 simulado.
-3. Recuperación del servicio.
+Se documentaron los tres dashboards implementados en Grafana para cada escenario de prueba.
 
-Se incorporarán las capturas de los tres dashboards y el video demostrativo de la ejecución.
+**Estado normal**
+- [Dashboard 01 – Infraestructura](Evidencias/estado_normal/dashboard_1_Activo.png)
+- [Dashboard 02 – Negocio](Evidencias/estado_normal/dashboard_2_Activo.png)
+- [Dashboard 03 – Costos y Pérdidas](Evidencias/estado_normal/dashboard_3_Activo.png)
 
-**Archivos de evidencia por incorporar al repositorio:**
+**Incidente SEV-1 simulado**
+- [Dashboard 01 – Infraestructura](Evidencias/Incidente/dashboard_1_Incidente.png)
+- [Dashboard 02 – Negocio](Evidencias/Incidente/dashboard_2_Incidente.png)
+- [Dashboard 03 – Costos y Pérdidas](Evidencias/Incidente/dashboard_3_Incidente.png)
 
-```text
-evidencias/
-├── 01_estado_normal/
-├── 02_incidente_SEV1/
-├── 03_recuperacion/
-└── video/
-```
+**Recuperación del servicio**
+- [Dashboard 01 – Infraestructura](Evidencias/recuperacion/dashboard_1_Recuperado.png)
+- [Dashboard 02 – Negocio](Evidencias/recuperacion/dashboard_2_Recuperado.png)
+- [Dashboard 03 – Costos y Pérdidas](Evidencias/recuperacion/dashboard_3_Recuperado.png)
 
-Las rutas se completarán cuando se carguen los archivos correspondientes.
+### 12.2 Evidencias de Amazon CloudWatch y SNS
+
+Se incorporaron capturas que demuestran la centralización y análisis de registros, la detección de errores HTTP y la activación de notificaciones automáticas.
+
+- [Actividad HTTP](Evidencias/cloudwatch/Evidencia_03_Actividad_HTTP.png)
+- [Consulta y análisis de logs](Evidencias/cloudwatch/Evidencia_CloudWatch_Logs_TenPay.png)
+- [Alarma CloudWatch](Evidencias/cloudwatch/Alarma_CloudWatch_SNS_TenPay.png)
+- [Notificación automática SNS](Evidencias/cloudwatch/SNS.png)
+
+### 12.3 Video demostrativo
+
+Se incluye un video de la ejecución de los dashboards, mostrando su comportamiento durante los escenarios de operación normal, incidente simulado y recuperación.
+
+- [Ver video demostrativo de los dashboards](Evidencias/Video/screen-capture%20(8).mp4)
+
+Estas evidencias respaldan visualmente el funcionamiento de la arquitectura implementada y permiten observar la respuesta de las herramientas de monitoreo ante el incidente simulado.
 
 ## 13. Conclusiones
 
