@@ -1,4 +1,6 @@
+
 services:
+  # API transaccional EFT: expone métricas para Prometheus
   app:
     build:
       context: ../app
@@ -12,14 +14,18 @@ services:
       - eft-network
     restart: unless-stopped
 
+  # Servidor Prometheus: recopila métricas de la API y EC2
   prometheus:
     image: prom/prometheus:latest
     container_name: eft-prometheus
     ports:
       - "9090:9090"
     volumes:
+      # Configuración principal de Prometheus
       - ../prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      # Reglas de alertas de infraestructura
       - ../prometheus/rules/alertas.yml:/etc/prometheus/alertas.yml:ro
+      # Persistencia de datos de métricas
       - prometheus-data:/prometheus
     depends_on:
       - app
@@ -28,12 +34,14 @@ services:
       - eft-network
     restart: unless-stopped
 
+  # Grafana: visualización de dashboards de observabilidad
   grafana:
     image: grafana/grafana:latest
     container_name: eft-grafana
     ports:
       - "3000:3000"
     volumes:
+      # Conserva dashboards y configuraciones
       - grafana-data:/var/lib/grafana
     depends_on:
       - prometheus
@@ -41,11 +49,13 @@ services:
       - eft-network
     restart: unless-stopped
 
+  # Node Exporter: recopila métricas del sistema operativo EC2
   node-exporter:
     image: prom/node-exporter:latest
     container_name: eft-node-exporter
     ports:
       - "9100:9100"
+    # Acceso a los directorios del sistema anfitrión
     command:
       - '--path.rootfs=/host'
       - '--path.procfs=/host/proc'
@@ -58,10 +68,12 @@ services:
       - eft-network
     restart: unless-stopped
 
+# Red interna para la comunicación entre servicios
 networks:
   eft-network:
     driver: bridge
 
+# Volúmenes persistentes para conservar los datos
 volumes:
   prometheus-data:
   grafana-data:
