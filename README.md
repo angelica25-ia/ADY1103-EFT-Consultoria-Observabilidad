@@ -276,23 +276,23 @@ Posteriormente se observó la recuperación de las transacciones exitosas, la di
 
 El post-mortem de TenPay establece una pérdida estimada de USD 1.050 por minuto durante un incidente de 41 minutos.
 
-Cálculo:
+**Cálculo:**
 
 `41 minutos × USD 1.050/minuto = USD 43.050`
 
 Se desarrollaron tres escenarios hipotéticos de reducción de pérdidas:
 
-| Reducción del impacto | Beneficio estimado |
-|---|---:|
-| 25 % | USD 10.762,50 |
-| 50 % | USD 21.525 |
-| 75 % | USD 32.287,50 |
+| **Reducción del impacto** | **Beneficio estimado** |
+| ------------------------- | ---------------------- |
+| 25 %                      | USD 10.762,50          |
+| 50 %                      | USD 21.525             |
+| 75 %                      | USD 32.287,50          |
 
 Estos escenarios representan proyecciones y no resultados medidos durante el laboratorio.
 
-Como referencia parcial de infraestructura, se consideró una estimación de aproximadamente USD 9,11 mensuales para una instancia EC2 de laboratorio con almacenamiento EBS de 8 GiB. Este valor no representa el costo mensual total de la solución de observabilidad, ya que no incorpora todos los posibles cargos de CloudWatch, direcciones IPv4 públicas, transferencia de datos y otros servicios.
+Desde la perspectiva FinOps, se incorporó una visualización de costos estimados de infraestructura para apoyar el análisis del consumo de recursos en AWS. Estos valores son referenciales y no corresponden a una factura real del servicio.
 
-Los valores de costos visualizados en Grafana son referenciales y deben diferenciarse de los cargos reales de AWS.
+Los valores de costos visualizados en Grafana deben diferenciarse de los cargos reales de AWS. Para determinar el costo total de la solución sería necesario considerar el consumo efectivo de EC2, EBS, CloudWatch, transferencia de datos y demás servicios utilizados.
 
 ## 11. Taxonomía de etiquetas FinOps
 
