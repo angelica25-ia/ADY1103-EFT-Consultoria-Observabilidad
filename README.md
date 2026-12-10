@@ -362,8 +362,16 @@ La observabilidad constituye una capacidad fundamental para mejorar la detecció
 
 ## 14. Declaración de uso de Inteligencia Artificial
 
-Se utilizó ChatGPT (OpenAI) como herramienta de apoyo en actividades de análisis, documentación, comprensión de conceptos y resolución de problemas técnicos.
+Se utilizó ChatGPT (OpenAI) como herramienta de apoyo durante el desarrollo del proyecto, principalmente para actividades de análisis, documentación, comprensión de conceptos de monitoreo y observabilidad, resolución de problemas técnicos y revisión de la redacción.
 
+La herramienta se utilizó como apoyo al trabajo realizado, mientras que la implementación, ejecución de configuraciones, pruebas y validación de evidencias fueron desarrolladas por la estudiante.
+
+**Prompts utilizados:**
+
+- Explica cómo configurar Prometheus para recopilar métricas de una aplicación y de la infraestructura mediante Node Exporter.
+- Revisa la configuración de Prometheus y Docker Compose, identificando posibles errores y oportunidades de mejora.
+- Explica cómo interpretar métricas de CPU, memoria, disco, latencia P95 y errores HTTP en Grafana.
+- Revisa la documentación técnica del proyecto y mejora su claridad, coherencia y presentación.
 
 ---
 
